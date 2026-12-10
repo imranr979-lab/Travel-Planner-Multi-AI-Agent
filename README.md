@@ -35,7 +35,7 @@ flowchart LR
     G <-->|checkpoints| PG[(PostgreSQL)]
 ```
 
-The full diagram set, including planned MCP and supervisor designs, is in `TripMate_AI_Architecture.excalidraw`. Open it at [excalidraw.com](https://excalidraw.com).
+The full diagram set, including planned MCP and supervisor designs, is in `Architecture/TripMate_AI_Architecture.excalidraw`. Open it at [excalidraw.com](https://excalidraw.com).
 
 ## Tech stack
 

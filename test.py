@@ -1,25 +1,13 @@
-import sys
+import asyncio
+#from mcp_client_test import get_all_tools, tavily_mcp_search
+from tools.mcp_client import get_all_tools
 
-from tools.tavily_tool import tavily_search
-from tools.flight_tool import search_flights
-from backend import run_travel_agent
+async def main():
+    tools = await get_all_tools()
+    print(f"Loaded {len(tools)} tools")
+    for t in tools:
+        print(f"- {t.name}: {t.description}")
 
-
-
-#res = search_flights("Plan a 7 days UK trip from USA")
-
-#print(res)
-
-#res = tavily_search("Best hotels in USA")
-
-#print(res)
-
-user_input = input("Enter travel request: ")
-
-response = run_travel_agent(
-    user_input=user_input,
-    thread_id="test_user"
-)
-
-print("\nFINAL RESPONSE:\n")
-print(response["answer"])
+if __name__ == "__main__":
+#    query = "latest news about AI"
+    asyncio.run(main())
